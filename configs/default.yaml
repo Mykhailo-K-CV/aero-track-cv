@@ -1,0 +1,48 @@
+camera_file: camera_intrinsics.yaml   # resolved relative to this file
+
+model:
+  path: models/yolov8n_visdrone_fp32.onnx
+  input_size: 640
+  precision: fp32
+  output_format: yolov8
+  conf_threshold: 0.2
+  nms_iou: 0.5
+  max_det: 300
+  max_batch: 8
+  warmup_iters: 3
+  providers: [CUDAExecutionProvider, CPUExecutionProvider]   # unavailable ones are skipped
+  class_names: [pedestrian, people, bicycle, car, van, truck, tricycle, awning-tricycle, bus, motor]
+
+tiling:
+  mode: full                # full | static | adaptive
+  tile_size: 640
+  overlap: 0.2
+  include_global: true
+  fusion: nms               # nms | wbf
+  fusion_iou: 0.55
+
+tracker:
+  nominal_fps: 30
+  track_high_thresh: 0.4
+  track_low_thresh: 0.1
+  new_track_thresh: 0.5
+  min_hits: 3
+  max_age_frames: 30
+
+gmc:
+  enabled: true
+  scale: 0.5
+  osd_regions: []           # e.g. [[0.0, 0.0, 0.25, 0.08]] for a top-left OSD banner
+
+forecast:
+  horizon_frames: 10
+
+runtime:
+  source: null              # set via config or `aero-track run --source ...`
+  realtime: false
+
+output:
+  telemetry_path: runs/telemetry.jsonl
+  video_path: runs/overlay.mp4
+  display: false
+  hud: true

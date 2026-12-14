@@ -1,0 +1,52 @@
+# Python / virtual environments / packaging
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Caches, test & tool artifacts
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.cache
+*.tmp
+
+# IDE & OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Raw & processed datasets (keep directory scaffold and docs)
+data/raw/**
+data/processed/**
+!data/raw/
+!data/raw/*/
+!data/raw/**/.gitkeep
+!data/processed/.gitkeep
+!data/README.md
+
+# Model weights & exported graphs
+weights/**
+models/**
+!weights/.gitkeep
+*.pt
+*.pth
+*.onnx
+*.engine
+
+# Rendered videos, telemetry, snapshots & run outputs
+runs/**
+!runs/.gitkeep
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.jsonl

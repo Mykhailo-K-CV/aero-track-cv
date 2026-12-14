@@ -1,0 +1,34 @@
+extends: default.yaml
+
+# Edge profile: INT8/FP16 model, adaptive keyframe + ROI tiling, buffered IoU for tiny targets.
+model:
+  path: models/yolov8n_visdrone_int8.onnx
+  precision: int8
+  conf_threshold: 0.15
+  max_batch: 4
+  providers: [CPUExecutionProvider]
+  intra_op_threads: 4
+
+tiling:
+  mode: adaptive
+  tile_size: 640
+  overlap: 0.15
+  keyframe_interval: 20
+  roi_margin: 1.5
+  roi_min_size: 320
+  roi_max_count: 6
+  fusion: nms
+  fusion_iou: 0.5
+
+tracker:
+  iou_expand_ratio: 0.2     # buffered IoU: small targets move > their own size between frames
+  second_match_iou: 0.25
+  emit_max_coast: 5
+  max_age_frames: 45
+
+gmc:
+  scale: 0.4
+  max_corners: 200
+
+runtime:
+  realtime: true            # drop-oldest buffer: always process the newest frame

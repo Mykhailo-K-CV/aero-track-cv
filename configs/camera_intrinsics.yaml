@@ -1,0 +1,11 @@
+camera:
+  # Example: 1920x1080 UAV gimbal camera, ~84 deg HFOV with mild barrel distortion.
+  # Replace with your own calibration (cv2.calibrateCamera) - these are NOT generic defaults.
+  model: pinhole            # pinhole (Brown-Conrady) | fisheye (equidistant, 4 coeffs)
+  width: 1920
+  height: 1080
+  fx: 1066.7
+  fy: 1066.7
+  cx: 960.0
+  cy: 540.0
+  dist_coeffs: [-0.12, 0.05, 0.0004, -0.0002, 0.0]   # k1, k2, p1, p2, k3

@@ -1,0 +1,25 @@
+# Training configuration for aero-track-cv (`aero-track train --config configs/train.yaml`)
+#
+# Modes:
+#   baseline - Standard Ultralytics defaults (custom aerial Albumentations disabled).
+#   tuned    - Injects training/augmentations.py (MotionBlur, BrightnessContrast, Gamma,
+#              GaussNoise, ImageCompression, BboxParams(min_visibility=0.3, min_area=16))
+#              into the train split only.
+
+mode: baseline                            # baseline | tuned
+model: yolo11s.pt                         # yolo11s.pt | yolov8s.pt | path/to/custom.yaml
+data_yaml: data/processed/visdrone/dataset.yaml
+imgsz: 640
+epochs: 100
+batch: 16                                 # positive int or -1 (Ultralytics AutoBatch)
+workers: 4                                # set 0 on Windows if DataLoader spawn issues occur
+device: "0"                               # GPU index ("0", "0,1") or "cpu"
+seed: 42
+patience: 30
+project: runs/train
+name: null                                # defaults to "<model_stem>_<mode>"
+weights_dir: weights
+aug_p_scale: 1.0                          # probability multiplier for tuned aerial augmentations
+
+# Optional extra Ultralytics trainer kwargs (e.g. cos_lr, close_mosaic, lr0, cache)
+extra_args: {}

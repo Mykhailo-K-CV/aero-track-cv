@@ -1,0 +1,62 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aero-track-cv"
+version = "0.1.0"
+description = "Low-latency CV pipeline for aerial video: adaptive tiled detection, ByteTrack+GMC tracking, angular offsets and trajectory forecast."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "opencv-python>=4.9",
+    "onnxruntime>=1.18",
+    "pydantic>=2.0",
+    "pyyaml>=6.0",
+    "typer>=0.12",
+    "rich>=13.0",
+    "albumentations>=1.4",
+    "pycocotools>=2.0.7",
+]
+
+[project.optional-dependencies]
+# Heavy (pulls PyTorch): only needed for `export`, training and the PyTorch benchmark leg.
+train = ["ultralytics>=8.2"]
+# Optional: INT8 static quantization uses onnxruntime.quantization (bundled), onnx is required for FP16 conversion.
+onnx-tools = ["onnx>=1.16", "onnxconverter-common>=1.14"]
+gpu = ["onnxruntime-gpu>=1.18"]
+dev = ["pytest>=8.0", "pytest-cov>=5.0", "ruff>=0.5", "mypy>=1.10", "types-PyYAML"]
+
+[project.scripts]
+aero-track = "aero_track.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aero_track"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["src", "."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests", "training", "benchmarks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "NPY"]
+ignore = ["RUF012", "B008"]  # B008: typer.Option defaults in signatures are idiomatic
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_ignores = true
+plugins = ["pydantic.mypy"]
+mypy_path = "src"
+explicit_package_bases = true
+
+[[tool.mypy.overrides]]
+module = ["cv2.*", "scipy.*", "onnxruntime.*", "pycocotools.*", "albumentations.*", "ultralytics.*", "torch.*", "onnx.*", "onnxconverter_common.*"]
+ignore_missing_imports = true
